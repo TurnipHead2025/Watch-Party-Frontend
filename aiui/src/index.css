@@ -1,0 +1,512 @@
+   
+ *{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  font-family: Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+}
+
+
+@keyframes blink {
+  0% {
+    box-shadow: 0 0 5px rgba(75, 0, 130, 0.3); /* Soft Indigo */
+    border-color: rgba(75, 0, 130, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(75, 0, 130, 0.8); /* Deep, Glowing Aura */
+    border-color: rgba(75, 0, 130, 1);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(75, 0, 130, 0.3);
+    border-color: rgba(75, 0, 130, 0.5);
+  }
+}
+
+
+#root{  
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+.chatContainer{
+  background-image: url('/AiUi_background.png');
+  background-size: 375px;
+  background-attachment: fixed;
+  padding:4px;
+  padding-bottom: 200px;
+  min-height: 100vh;
+  overflow-y: auto;  /* for scrolling*/
+}
+
+.aiui-sign-in {
+  margin: 48px 16px;
+  padding: 24px;
+  border: 1px solid #d5c8dc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.aiui-sign-in form {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.aiui-sign-in input,
+.aiui-sign-in button,
+.aiui-account button {
+  padding: 10px 12px;
+  font-size: 1rem;
+}
+
+.aiui-sign-in [role="alert"],
+.aiui-account [role="alert"] {
+  margin-top: 12px;
+  color: #7d1717;
+}
+
+.aiui-account {
+  padding: 8px 12px;
+  text-align: right;
+}
+
+.UserMessBox{
+  margin: 12px;
+  margin-left: auto;
+  max-width: 85%;
+  width:fit-content;
+  color:rgba(0, 0, 0, 0.726);
+  line-height: 1.6;
+  padding:10px;
+  border: 2px solid rgba(158, 138, 158, 0.736);
+  border-radius: 8px;
+  background-color:rgba(248, 244, 252, 0.897);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.AiMessBox{
+  margin: 12px;
+  margin-right: auto;
+  width:fit-content;
+  max-width: 85%;
+  color:rgba(0, 0, 0, 0.827);
+  line-height: 1.6;
+  padding:10px;
+  border: 2px solid rgba(158, 138, 158, 0.736);
+  border-radius: 8px;
+  background-color: rgba(254, 252, 255, 0.911);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.AiMessBox button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.tts-spinner {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: tts-spin 0.7s linear infinite;
+  vertical-align: -0.1em;
+}
+
+.tts-error {
+  display: block;
+  margin-top: 6px;
+  color: #9b1c1c;
+  font-size: 0.8rem;
+}
+
+.history-error {
+  position: fixed;
+  z-index: 11;
+  right: 12px;
+  bottom: 116px;
+  left: 12px;
+  margin: 0 auto;
+  max-width: 576px;
+  padding: 8px 12px;
+  border: 1px solid #e3b4b4;
+  border-radius: 8px;
+  color: #7d1717;
+  background: #fff3f3;
+  font-size: 0.85rem;
+}
+
+@keyframes tts-spin {
+  to { transform: rotate(360deg); }
+}
+
+.UserMessBox p,
+.AiMessBox p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.attachmentBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 42px;
+  padding: 4px 8px;
+  gap: 6px;
+  background-color:rgba(215, 215, 215, 0.668);
+}
+
+.imgBtn { /*button element for the camera icon*/
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.imgBtn img { /* SVG camera icon*/
+  width: 24px;
+  height: 24px;
+}
+
+/* Flex-end keeps the send btn pinned to the bottom while the inputbox grows with text*/
+.inputBar{
+  display: flex;
+  align-items: flex-end;
+  padding: 4px;
+  gap: 8px;
+  background-color: rgba(215, 215, 215, 0.668);
+}
+
+.inputField{
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(158, 138, 158, 0.736);
+  outline: none;
+  font-size: 16px;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.4;
+  height: 42px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.inputFieldWrap{
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.inputFieldWrap .inputField{
+  width: 100%;
+}
+
+.spellingSuggestions{
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: calc(100% + 6px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(158, 138, 158, 0.736);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 14px rgba(44, 35, 44, 0.2);
+  z-index: 2;
+}
+
+.spellingSuggestion{
+  border: 1px solid rgba(138, 96, 138, 0.35);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: rgba(245, 238, 245, 0.95);
+  color: rgba(60, 42, 60, 0.95);
+  cursor: pointer;
+}
+
+.spellingSuggestion:hover{
+  background: rgba(226, 210, 226, 0.95);
+}
+
+.sendBtn{
+  margin-bottom: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(138, 96, 138, 0.8);
+  color: white;
+  cursor: pointer;
+}
+
+
+.tokenCounter{
+  margin-left: 80px;
+  background-color: rgba(215, 215, 215, 0.2);
+  color: rgba(0, 0, 0, 0.6);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  font-size: .85rem;
+  /* Smoothing the transition when isThinking false*/
+  transition: all 0.5s ease-in-out;
+  display: inline-block; /* Ensures it wraps the text tightly */
+  
+}
+
+.imgPreview {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(158, 138, 158, 0.5);
+}
+
+.blinking{
+   animation: blink 2.5s ease-in-out infinite;
+}
+
+.token-counter-footer {
+  background-color: rgba(215, 215, 215, 0.233);
+  display: flex;
+  justify-content: flex-start; /* The Anchor */
+  padding: 2px; /* Vertical breathing room */
+  width: 100%;
+}
+
+.ui-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column; /* This keeps TokenCounter ON TOP of InputBar */
+  background-color: transparent; /* Or a solid color if you want to hide messages behind it */
+  z-index: 10; /* Ensures the controls stay above the scrolling text */
+}
+
+.watch-party-start,
+.watch-party-control {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid rgba(112, 78, 112, 0.3);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #49304b;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.attachmentBar button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.watch-party-status {
+  color: #65566a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.watch-party-control.watch-party-next {
+  border-color: #654366;
+  color: #fff;
+  background: #654366;
+}
+
+.watch-party-control.watch-party-stop {
+  min-width: 28px;
+  padding: 3px;
+  font-size: 1.15rem;
+}
+
+.watch-party-inline-message {
+  flex-basis: 100%;
+  color: #8a2020;
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.watch-party-inline-message[role="status"] {
+  color: #5d4b68;
+}
+
+.watch-party-modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(30, 22, 32, 0.48);
+}
+
+.watch-party-modal {
+  width: min(100%, 440px);
+  max-height: min(80vh, 640px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid rgba(112, 78, 112, 0.2);
+  border-radius: 18px;
+  background: #fffdfd;
+  box-shadow: 0 18px 60px rgba(26, 18, 30, 0.25);
+}
+
+.watch-party-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.watch-party-eyebrow {
+  margin-bottom: 4px;
+  color: #765878;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.watch-party-modal h2 {
+  color: #302833;
+  font-size: 1.35rem;
+}
+
+.watch-party-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  color: #49304b;
+  background: #f3edf4;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.watch-party-production-list {
+  display: grid;
+  gap: 8px;
+}
+
+.watch-party-production {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 13px;
+  border: 1px solid rgba(112, 78, 112, 0.2);
+  border-radius: 12px;
+  color: #49304b;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.watch-party-production:hover {
+  background: #f8f2f9;
+}
+
+.watch-party-production span:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.watch-party-production small,
+.watch-party-muted {
+  color: #716575;
+  font-size: 0.82rem;
+}
+
+.watch-party-modal .watch-party-error {
+  margin: 0 0 12px;
+}
+
+/* ==== Layout Helpers ==== */
+.row { display: flex; }
+.col { display: flex; flex-direction: column; }
+.center { display: flex; align-items: center; justify-content: center; }
+.between { display: flex; justify-content: space-between; align-items: center; }
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+
+/* ==== Spacing Helpers ==== */
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+
+.ml-1 { margin-left: var(--space-1); }
+.ml-2 { margin-left: var(--space-2); }
+.ml-3 { margin-left: var(--space-3); }
+
+
+/* ==== Reusable Bits ==== */
+.hidden { display: none; }
+
+.btn-pill {
+  border: 0;
+  border-radius: 999px;
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+}
+
+/* Sign-in passcode visibility control */
+.aiui-passcode-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.aiui-passcode-row input {
+  width: 100%;
+  min-width: 0;
+}
+
+.aiui-sign-in .aiui-passcode-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: #49304b;
+  background: #f8f2f9;
+  border: 1px solid #d5c8dc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.aiui-sign-in .aiui-passcode-toggle:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
