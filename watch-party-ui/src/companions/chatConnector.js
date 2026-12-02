@@ -5,7 +5,9 @@ import { formatBeatMessage } from '../../../shared/formatBeatMessage.js'
 async function ghostRequest(path, options) {
   const response = await fetch(`/ghost${path}`, options)
   if (!response.ok) {
-    throw new Error(`Ghost returned HTTP ${response.status}.`)
+    const error = new Error(`Ghost returned HTTP ${response.status}.`)
+    error.status = response.status
+    throw error
   }
   return response.json()
 }

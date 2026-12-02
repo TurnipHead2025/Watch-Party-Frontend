@@ -1,11 +1,12 @@
-// Standalone Watch Party app: pick a production, step through beats, and chat with the companion.
+// Standalone Watch Party app: pick a production, step through beats, and chat with the AI agent.
+// SignInGate shows this only after sign-in, and returns to sign-in if the session ends.
 
 import { useEffect, useRef, useState } from 'react'
 import { apiRequest } from './api/client'
 import { activeCompanion } from './companions'
 import './App.css'
 
-function App() {
+function App({ onSignOut, onSessionEnded }) {
   const [productions, setProductions] = useState([])
   const [session, setSession] = useState(null)
   const [messages, setMessages] = useState([])
@@ -16,16 +17,30 @@ function App() {
   const [notice, setNotice] = useState('')
   const messageListRef = useRef(null)
 
+  // A 401 means WPAserver no longer recognizes the sign-in, so go back to the passcode screen.
+  function reportError(requestError, prefix = '') {
+    if (requestError?.status === 401) {
+      onSessionEnded()
+      return
+    }
+    setError(`${prefix}${requestError.message}`)
+  }
+
   useEffect(() => {
+    const ended = (requestError) => {
+      if (requestError?.status !== 401) return false
+      onSessionEnded()
+      return true
+    }
     apiRequest('/productions?size=100&sort=title,asc')
       .then((data) => setProductions(data.content ?? []))
-      .catch((requestError) => setError(requestError.message))
+      .catch((requestError) => ended(requestError) || setError(requestError.message))
       .finally(() => setLoadingProductions(false))
 
     activeCompanion.loadHistory()
       .then(setMessages)
-      .catch((requestError) => setError(`Ghost connection: ${requestError.message}`))
-  }, [])
+      .catch((requestError) => ended(requestError) || setError(`Ghost connection: ${requestError.message}`))
+  }, [onSessionEnded])
 
   useEffect(() => {
     if (messageListRef.current) {
@@ -44,8 +59,19 @@ function App() {
       )
       setSession(savedSession)
     } catch (requestError) {
-      setError(requestError.message)
+      reportError(requestError)
     } finally {
+      setBusy(false)
+    }
+  }
+
+  async function signOut() {
+    setBusy(true)
+    setError('')
+    try {
+      await onSignOut()
+    } catch (signOutError) {
+      setError(signOutError.message)
       setBusy(false)
     }
   }
@@ -80,7 +106,7 @@ function App() {
           ? 'You are at the last beat.'
           : 'You are at the first beat, or no beat has been sent yet.')
       } else {
-        setError(requestError.message)
+        reportError(requestError)
       }
     } finally {
       setBusy(false)
@@ -104,7 +130,7 @@ function App() {
       ])
       setDraft('')
     } catch (requestError) {
-      setError(requestError.message)
+      reportError(requestError)
     } finally {
       setBusy(false)
     }
@@ -116,13 +142,16 @@ function App() {
         <header className="brand-header">
           <div className="brand-mark" aria-hidden="true">WP</div>
           <div>
-            <p className="eyebrow">A companion watch party</p>
+            <p className="eyebrow">An AI agent watch party</p>
             <h1>Watch Party</h1>
           </div>
           <span className="connection-badge">
             <span className="status-dot" />
             {activeCompanion.name}
           </span>
+          <button type="button" className="sign-out-button" onClick={signOut} disabled={busy}>
+            Sign out
+          </button>
         </header>
 
         <section className="picker-content" aria-labelledby="production-heading">
