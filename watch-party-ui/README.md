@@ -36,8 +36,9 @@ npm run dev
 Open `http://localhost:5175`. The Vite development server proxies Watch Party
 API requests through WPAserver at `http://localhost:5001` (which forwards them
 to Spring as your signed-in profile) and Ghost chat requests (`/ghost`) to
-`http://localhost:5001`. Sign in through the AIUI first; on `localhost` the
-sign-in cookie is shared with this app. The AI agent connection lives in
+`http://localhost:5001`. Sign in with a passcode configured in WPAserver
+(see the backend README). On `localhost`, signing in here or in the AIUI signs
+you in to both. The AI agent connection lives in
 `src/companions/chatConnector.js`. The app uses the connector selected in
 `src/companions/index.js`, keeping agent-specific details out of the
 Watch Party screens.

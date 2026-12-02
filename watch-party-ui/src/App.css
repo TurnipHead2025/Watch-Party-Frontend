@@ -633,3 +633,67 @@
     display: none;
   }
 }
+
+/* Sign-in screen and sign-out button */
+.sign-in-card {
+  max-width: 420px;
+}
+
+.sign-in-form {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+
+.sign-in-form label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.passcode-row {
+  display: flex;
+  gap: 8px;
+}
+
+.passcode-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--ink);
+  background: #faf8fb;
+  font-size: 15px;
+}
+
+.passcode-row input:focus {
+  outline: 2px solid var(--plum-pale);
+  border-color: var(--plum);
+}
+
+.passcode-toggle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--plum-deep);
+  background: #fff;
+  cursor: pointer;
+}
+
+.sign-out-button {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--plum-deep);
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sign-out-button:hover:not(:disabled),
+.passcode-toggle:hover:not(:disabled) {
+  background: var(--plum-pale);
+}

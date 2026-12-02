@@ -19,7 +19,9 @@ export async function apiRequest(path, options = {}) {
 
   if (!response.ok) {
     const detail = await response.text()
-    throw new Error(detail || `Watch Party API returned HTTP ${response.status}.`)
+    const error = new Error(detail || `Watch Party API returned HTTP ${response.status}.`)
+    error.status = response.status
+    throw error
   }
 
   return response.json()
