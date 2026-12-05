@@ -1,0 +1,45 @@
+# Railway serves the built AIUI with Caddy. This replaces Railpack's default
+# Caddyfile so backend requests go to WPAserver over Railway's private network,
+# the same way vite.config.js does in development.
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges 100.0.0.0/8
+	}
+}
+
+:{$PORT:80} {
+	log {
+		format json
+	}
+
+	respond /health 200
+
+	header {
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	# WPASERVER_URL is a Railway variable, e.g. http://wpaserver.railway.internal:5001
+	@wpaserver path /auth/* /chat /history /speak /watch-party-api/*
+	handle @wpaserver {
+		reverse_proxy {$WPASERVER_URL}
+	}
+
+	handle {
+		root * {{.DIST_DIR}}
+		encode gzip zstd
+		try_files {path} {path}.html {path}/index.html /index.html
+		file_server {
+			hide .git
+			hide .env*
+		}
+	}
+}

@@ -59,9 +59,7 @@ Where the Watch Party code lives:
 | `aiui/src/components/AttachmentBar.jsx` | Start, Previous, Next, and X controls beside the camera button |
 | `aiui/src/pages/Chat.jsx` | The production picker, and sending beats through the chat |
 | `aiui/src/utils/watchPartyApi.js` | Requests for productions and saved places |
-| `shared/formatBeatMessage.js` | Turns a beat into the message the AI agent receives |
-
-`shared/` must stay beside `aiui/`, because `Chat.jsx` imports from it.
+| `aiui/src/utils/formatBeatMessage.js` | Turns a beat into the message the AI agent receives |
 
 ## How it connects
 
@@ -122,10 +120,8 @@ aiui/src/
   App.jsx          Sign-in screen; shows Chat once signed in
   pages/Chat.jsx   The chat page, plus the Watch Party picker and beat sending
   components/      Message list, message box, toolbar (camera, Watch Party controls, Sign out), token counter
-  utils/           Backend requests and chat-history helpers
+  utils/           Backend requests, chat-history helpers, and beat message formatting
   tests/           Vitest tests
-shared/
-  formatBeatMessage.js
 ```
 
 ## User stories (manual testing)
