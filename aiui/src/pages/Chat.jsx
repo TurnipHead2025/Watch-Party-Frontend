@@ -8,7 +8,7 @@ import AttachmentBar from "../components/AttachmentBar";
 import { findCompletedPendingTurn, normalizeHistory } from "../utils/chatHistory";
 import { watchPartyRequest } from "../utils/watchPartyApi";
 import { companionFetch } from "../utils/companionApi";
-import { formatBeatMessage } from "../../../shared/formatBeatMessage.js";
+import { formatBeatMessage } from "../utils/formatBeatMessage.js";
 
 
 function readStoredWatchSession(ACTIVE_WATCH_SESSION_KEY) {
