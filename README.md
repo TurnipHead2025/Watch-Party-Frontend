@@ -8,6 +8,8 @@ Your place is saved, so you can stop and pick up later.
 This repository holds the React frontend. The API and server live in
 [Watch-Party-Backend](https://github.com/TurnipHead2025/Watch-Party-Backend).
 
+**Live app:** https://aiui-production-08c43790.up.railway.app
+
 ## Project history
 
 - **Semester 2:** I built the AIUI chat as my final project.
@@ -228,9 +230,29 @@ Each story lists the steps to test it by hand and what should happen.
 
 ## Deployment
 
-The AIUI is deployed as a static site: `npm run build` creates the files in
-`aiui/dist/`. It isn't run in a container.
+The AIUI runs on [Railway](https://railway.com):
+**https://aiui-production-08c43790.up.railway.app**
 
-In production, the site must forward `/auth`, `/chat`, `/history`, `/speak`,
-and `/watch-party-api` to WPAserver, the way Vite does locally, so the
-sign-in cookie works. Deployment details will be added here.
+It's deployed as a static site. I didn't write a Dockerfile for it; Railway's
+build tool, Railpack, packages it into a container automatically:
+
+1. Railway builds only the `aiui/` folder (the service's **Root Directory**).
+2. It runs `npm ci` and `npm run build`, which creates the files in
+   `aiui/dist/`.
+3. It serves `dist/` with **Caddy**, a small web server, using
+   [`aiui/Caddyfile`](aiui/Caddyfile).
+
+The Caddyfile does in production what `vite.config.js` does locally: it forwards
+`/auth`, `/chat`, `/history`, `/speak`, and `/watch-party-api` to WPAserver.
+Because the browser only talks to one address, the sign-in cookie works, and
+WPAserver never needs a public address. It's reached over Railway's private
+network.
+
+| Railway setting | Value |
+|---|---|
+| Root Directory | `aiui` |
+| Variable `WPASERVER_URL` | `http://${{WPAserver.RAILWAY_PRIVATE_DOMAIN}}:5001` |
+| Public domain | Generated in **Settings → Networking**, port `8080` |
+
+Merging into `main` redeploys automatically. The backend services are described
+in the backend README.
